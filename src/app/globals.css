@@ -1,0 +1,323 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════
+   SVK PACKAGING — DREAM DESIGN SYSTEM
+   ═══════════════════════════════════════════ */
+
+@layer base {
+  :root {
+    --kraft-primary: #C4A77D;
+    --forest-green: #2D5016;
+    --champagne-gold: #F7E7CE;
+    --cream-bg: #FAF7F2;
+    --charcoal: #1A1A1A;
+    --amber-glow: #FFB74D;
+    --amber-warm: #FFA726;
+
+    --grain-opacity: 0.06;
+    --vignette-opacity: 0.3;
+    --transition-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --transition-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  * {
+    cursor: none;
+  }
+
+  @media (max-width: 1199px) {
+    * {
+      cursor: auto;
+    }
+  }
+
+  html {
+    scroll-behavior: auto; /* Lenis handles smooth scroll */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-kraft-50 text-charcoal-800 font-sans;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    @apply bg-charcoal-800 text-kraft-100;
+  }
+
+  ::selection {
+    background-color: rgba(196, 167, 125, 0.3);
+    color: #3D2E1F;
+  }
+
+  .dark ::selection {
+    background-color: rgba(255, 183, 77, 0.3);
+    color: #FAF7F2;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #FAF7F2;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C4A77D;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #B08D5E;
+  }
+  .dark ::-webkit-scrollbar-track {
+    background: #1A1A1A;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: #5E452D;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   PAPER GRAIN OVERLAY
+   ═══════════════════════════════════════════ */
+@layer components {
+  .paper-grain {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    background-image: url('/textures/grain.svg');
+    background-repeat: repeat;
+    animation: grainShift 0.5s steps(2) infinite;
+    mix-blend-mode: multiply;
+  }
+
+  .dark .paper-grain {
+    mix-blend-mode: soft-light;
+    opacity: 0.04;
+  }
+
+  /* ═══════════════════════════════════════════
+     VIGNETTE OVERLAY
+     ═══════════════════════════════════════════ */
+  .vignette-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse at center,
+      transparent 50%,
+      rgba(61, 46, 31, 0.12) 100%
+    );
+    animation: breathe 6s ease-in-out infinite;
+  }
+
+  .dark .vignette-overlay {
+    background: radial-gradient(
+      ellipse at center,
+      transparent 40%,
+      rgba(0, 0, 0, 0.35) 100%
+    );
+  }
+
+  /* ═══════════════════════════════════════════
+     STAMP BUTTON EFFECT
+     ═══════════════════════════════════════════ */
+  .btn-stamp {
+    @apply relative inline-flex items-center justify-center px-8 py-4 
+           font-serif font-semibold text-lg rounded-sm
+           transition-all duration-300 ease-out
+           overflow-hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+
+  .btn-stamp:active {
+    transform: scale(0.97) translateY(2px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1), inset 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .btn-stamp-primary {
+    @apply bg-kraft-400 text-kraft-900 hover:bg-kraft-500;
+  }
+
+  .btn-stamp-secondary {
+    @apply bg-forest-600 text-white hover:bg-forest-500;
+  }
+
+  .btn-stamp-outline {
+    @apply border-2 border-kraft-400 text-kraft-400 bg-transparent 
+           hover:bg-kraft-400 hover:text-kraft-900;
+  }
+
+  .dark .btn-stamp-primary {
+    @apply bg-amber-glow text-charcoal-900;
+  }
+
+  .dark .btn-stamp-outline {
+    @apply border-amber-glow text-amber-glow hover:bg-amber-glow hover:text-charcoal-900;
+  }
+
+  /* ═══════════════════════════════════════════
+     CORNER FOLD INPUT
+     ═══════════════════════════════════════════ */
+  .input-fold {
+    @apply w-full px-5 py-4 bg-white/60 border-2 border-kraft-200 
+           rounded-sm font-sans text-charcoal-800
+           transition-all duration-300 ease-out
+           focus:outline-none focus:border-kraft-400;
+    backdrop-filter: blur(8px);
+    position: relative;
+  }
+
+  .input-fold:focus {
+    box-shadow: 0 0 0 3px rgba(196, 167, 125, 0.15), 
+                4px -4px 0 -2px var(--kraft-primary),
+                inset 0 0 20px rgba(196, 167, 125, 0.05);
+    border-color: var(--kraft-primary);
+  }
+
+  .dark .input-fold {
+    @apply bg-charcoal-700/60 border-charcoal-600 text-kraft-100
+           focus:border-amber-glow;
+  }
+
+  .dark .input-fold:focus {
+    box-shadow: 0 0 0 3px rgba(255, 183, 77, 0.15),
+                4px -4px 0 -2px var(--amber-glow);
+  }
+
+  /* ═══════════════════════════════════════════
+     SECTION STYLING
+     ═══════════════════════════════════════════ */
+  .section-padding {
+    @apply px-6 py-20 md:px-12 lg:px-20 xl:px-32 md:py-28 lg:py-36;
+  }
+
+  .section-title {
+    @apply font-serif text-4xl md:text-5xl lg:text-6xl font-bold 
+           text-charcoal-800 mb-4;
+  }
+
+  .dark .section-title {
+    @apply text-kraft-100;
+  }
+
+  .section-subtitle {
+    @apply font-sans text-lg md:text-xl text-charcoal-400 max-w-2xl;
+  }
+
+  .dark .section-subtitle {
+    @apply text-charcoal-300;
+  }
+
+  /* ═══════════════════════════════════════════
+     GLASS CARD
+     ═══════════════════════════════════════════ */
+  .glass-card {
+    @apply bg-white/40 backdrop-blur-md border border-kraft-200/50 
+           rounded-lg overflow-hidden;
+    box-shadow: 0 4px 30px rgba(196, 167, 125, 0.1);
+  }
+
+  .dark .glass-card {
+    @apply bg-charcoal-700/40 border-charcoal-600/30;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+  }
+
+  /* ═══════════════════════════════════════════
+     INK STAMP TEXT REVEAL
+     ═══════════════════════════════════════════ */
+  .ink-stamp-char {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(8px);
+    transform: scale(0.8);
+  }
+
+  .ink-stamp-char.revealed {
+    animation: inkBleed 0.8s ease-out forwards;
+  }
+
+  /* ═══════════════════════════════════════════
+     DIELINE OVERLAY (Micro-Industrial)
+     ═══════════════════════════════════════════ */
+  .dieline-marks::before,
+  .dieline-marks::after {
+    content: '';
+    position: absolute;
+    border: 1px dashed rgba(196, 167, 125, 0.3);
+    pointer-events: none;
+  }
+
+  .dieline-marks::before {
+    top: 8px; left: 8px; right: 8px; bottom: 8px;
+  }
+
+  .dieline-marks::after {
+    top: 16px; left: 16px; right: 16px; bottom: 16px;
+    border-style: dotted;
+    opacity: 0.5;
+  }
+
+  /* ═══════════════════════════════════════════
+     BARCODE AESTHETIC (Micro-Industrial)
+     ═══════════════════════════════════════════ */
+  .barcode-decoration {
+    @apply flex items-end gap-[2px] opacity-30;
+  }
+
+  .barcode-decoration span {
+    @apply bg-charcoal-800 inline-block;
+    width: 2px;
+  }
+
+  .dark .barcode-decoration span {
+    @apply bg-kraft-300;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   REDUCED MOTION
+   ═══════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .paper-grain {
+    animation: none;
+  }
+
+  .vignette-overlay {
+    animation: none;
+    opacity: 0.3;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   GRAIN SHIFT KEYFRAMES
+   ═══════════════════════════════════════════ */
+@keyframes grainShift {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-5%, -5%); }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes inkBleed {
+  0% { opacity: 0; filter: blur(8px); transform: scale(0.8); }
+  60% { opacity: 1; filter: blur(2px); transform: scale(1.02); }
+  100% { opacity: 1; filter: blur(0px); transform: scale(1); }
+}
